@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1210" />
+  <title>Anni</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Anni</p>
+        <h1 id="pageTitle">Guten Morgen, Erik</h1>
+      </div>
+      <button class="iconBtn" id="themeBtn" title="Theme wechseln">🌙</button>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <div class="card hero">
+          <div>
+            <p class="muted">Heute</p>
+            <h2 id="weatherText">Wetter laden</h2>
+            <p id="weatherHint">Stadt in Einstellungen setzen.</p>
+          </div>
+          <button class="primary" id="loadWeatherBtn">Wetter</button>
+        </div>
+        <div class="card">
+          <h2>Was ist heute geplant?</h2>
+          <div class="chips" id="occasionChips"></div>
+          <button class="primary full" id="suggestOutfitBtn">Outfit vorschlagen</button>
+          <div id="outfitResult" class="outfitResult"></div>
+        </div>
+        <div class="grid2">
+          <div class="card stat"><span>🍗</span><strong id="proteinHome">0 g</strong><small>Protein heute</small></div>
+          <div class="card stat"><span>🔥</span><strong id="caloriesHome">0 kcal</strong><small>Kalorien heute</small></div>
+        </div>
+      </section>
+
+      <section class="page" id="wardrobePage">
+        <div class="card">
+          <h2>Kleidungsstück hinzufügen</h2>
+          <label>Foto<input id="clothesImage" type="file" accept="image/*"></label>
+          <div class="preview" id="imagePreview">Kein Bild</div>
+          <label>Name<input id="clothesName" placeholder="z. B. Grünes Hemd"></label>
+          <label>Kategorie<select id="clothesCategory"></select></label>
+          <label>Hauptfarbe<input id="clothesColor" placeholder="z. B. grün, schwarz, weiß"></label>
+          <label>Marke<input id="clothesBrand" placeholder="optional"></label>
+          <label>Anlässe<input id="clothesOccasions" placeholder="Uni, Date, Freunde"></label>
+          <label>Wärme<select id="clothesWarmth"><option value="leicht">leicht</option><option value="normal">normal</option><option value="warm">warm</option></select></label>
+          <label>Bewertung<select id="clothesRating"><option value="5">★★★★★ Lieblingsstück</option><option value="4">★★★★ sehr gut</option><option value="3">★★★ okay</option><option value="2">★★ selten</option><option value="1">★ kaum</option></select></label>
+          <label>Notizen<textarea id="clothesNotes" placeholder="Passform, Kombinationen, Besonderheiten..."></textarea></label>
+          <button class="primary full" id="saveClothesBtn">Speichern</button>
+        </div>
+        <div class="list" id="clothesList"></div>
+      </section>
+
+      <section class="page" id="outfitsPage">
+        <div class="card">
+          <h2>Gespeicherte Outfits</h2>
+          <p class="muted">Outfits kannst du aus Vorschlägen speichern. Bald kommt hier ein eigener Builder.</p>
+          <div id="savedOutfits"></div>
+        </div>
+      </section>
+
+      <section class="page" id="fitnessPage">
+        <div class="card">
+          <h2>Training heute</h2>
+          <select id="workoutType"><option>Push</option><option>Pull</option><option>Beine</option><option>Oberkörper</option><option>Bauch</option><option>Ganzkörper</option></select>
+          <textarea id="workoutNotes" placeholder="Übungen, Gewichte, Gefühl..."></textarea>
+          <div class="row"><button class="primary" id="doneWorkoutBtn">Erledigt</button><button class="secondary" id="missWorkoutBtn">Nicht geschafft</button></div>
+        </div>
+        <div class="list" id="workoutList"></div>
+      </section>
+
+      <section class="page" id="nutritionPage">
+        <div class="card">
+          <h2>Essen eintragen</h2>
+          <input id="mealName" placeholder="z. B. Hähnchen mit Reis">
+          <div class="grid2"><input id="mealCalories" type="number" placeholder="kcal"><input id="mealProtein" type="number" placeholder="Protein g"></div>
+          <div class="grid2"><input id="mealCarbs" type="number" placeholder="Carbs g"><input id="mealFat" type="number" placeholder="Fett g"></div>
+          <button class="primary full" id="saveMealBtn">Speichern</button>
+        </div>
+        <div class="card"><h2>Heute</h2><div id="nutritionTotals"></div></div>
+        <div class="list" id="mealList"></div>
+      </section>
+
+      <section class="page" id="progressPage">
+        <div class="card">
+          <h2>Gewicht</h2>
+          <input id="weightInput" type="number" step="0.1" placeholder="z. B. 74.8">
+          <button class="primary full" id="saveWeightBtn">Gewicht speichern</button>
+        </div>
+        <div class="list" id="weightList"></div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="card">
+          <h2>Einstellungen</h2>
+          <label>Stadt<input id="cityInput" placeholder="z. B. Münster"></label>
+          <label>Theme<select id="themeSelect"><option value="system">System</option><option value="dark">Dunkel</option><option value="light">Hell</option></select></label>
+          <button class="primary full" id="saveSettingsBtn">Speichern</button>
+        </div>
+        <div class="card">
+          <h2>Backup</h2>
+          <p class="muted">Export speichert alle Daten als Datei. Import stellt sie wieder her.</p>
+          <div class="row"><button class="secondary" id="exportBtn">Export</button><label class="secondary fileLabel">Import<input id="importInput" type="file" accept="application/json"></label></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="nav">
+      <button data-page="homePage" class="active">🏠<span>Home</span></button>
+      <button data-page="wardrobePage">👕<span>Kleidung</span></button>
+      <button data-page="outfitsPage">✨<span>Outfits</span></button>
+      <button data-page="fitnessPage">💪<span>Fitness</span></button>
+      <button data-page="nutritionPage">🍗<span>Essen</span></button>
+      <button data-page="progressPage">📈<span>Fortschritt</span></button>
+      <button data-page="settingsPage">⚙️<span>Settings</span></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
